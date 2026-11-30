@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#101828" />
     <meta name="description" content="快递房管理员手机扫码、拍照并直接写入 Microsoft 365 Lists。" />
     <title>快递房 · 扫码入库</title>
-    <script type="module" crossorigin src="./app-v12.js"></script>
+    <script type="module" crossorigin src="./app-v13.js"></script>
     <link rel="modulepreload" crossorigin href="./shared-BkLojgFK.js">
-    <link rel="stylesheet" crossorigin href="./main-C9uTakgw.css">
+    <link rel="stylesheet" crossorigin href="./main-D0EcHk4-.css">
   </head>
   <body>
     <main class="shell">
@@ -91,15 +91,8 @@
 
             <label class="field">
               <span>存放位置 *</span>
-              <select id="storage-location" required>
-                <option value="">请选择存放位置</option>
-                <option value="南门岗亭货架1层">南门岗亭货架1层</option>
-                <option value="南门岗亭货架2层">南门岗亭货架2层</option>
-                <option value="南门岗亭货架3层">南门岗亭货架3层</option>
-                <option value="南门外货架1层">南门外货架1层</option>
-                <option value="南门外货架2层">南门外货架2层</option>
-                <option value="南门外货架3层">南门外货架3层</option>
-              </select>
+              <input id="storage-location" placeholder="按快递单号末位自动匹配" readonly required />
+              <small id="storage-location-status" role="status">末位 1–2、3–4、5–6、7–8、9–0 分别对应五个货架。</small>
             </label>
 
             <label class="field">
