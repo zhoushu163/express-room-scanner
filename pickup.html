@@ -4,98 +4,98 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#002753" />
-    <meta name="description" content="快递房管理员查询快递并确认取走。" />
-    <title>快递房 · 查询与取走</title>
-    <script type="module" crossorigin src="./pickup-v2.js"></script>
+    <meta name="description" content="快递房管理员查询快递并确认取走。Parcel search and pickup confirmation." />
+    <title>快递房 · 查询与取走 | Parcel Search & Pickup</title>
+    <script type="module" crossorigin src="./pickup-v3.js"></script>
     <link rel="modulepreload" crossorigin href="./shared-BkLojgFK.js">
-    <link rel="stylesheet" crossorigin href="./pickup-BHOtlLcw.css">
+    <link rel="stylesheet" crossorigin href="./pickup-DJwg3CQd.css">
   </head>
   <body>
     <main class="pickup-shell">
       <header class="pickup-topbar">
-        <a class="pickup-brand" href="./" aria-label="威雅常州快递房首页">
+        <a class="pickup-brand" href="./" aria-label="威雅常州快递房首页 / WAS Changzhou Parcel Room Home">
           <span class="pickup-brand-logo">
             <img src="./was-changzhou-logo.png" alt="威雅·常州 WAS Changzhou" />
           </span>
         </a>
-        <span class="pickup-auth-badge" id="pickup-auth-badge"><i></i> Microsoft 365 待登录</span>
+        <span class="pickup-auth-badge" id="pickup-auth-badge"><i></i> Microsoft 365 待登录 / Sign-in required</span>
       </header>
 
       <section class="pickup-hero">
-        <span>管理员工具</span>
-        <h1>查询并确认取走</h1>
-        <p>输入完整快递单号查询。只有二次确认“取走快递”后，系统才会更新 Microsoft 365 记录。</p>
+        <span>管理员工具 / ADMIN TOOL</span>
+        <h1>查询并确认取走<br /><small>Search & Confirm Pickup</small></h1>
+        <p>输入完整快递单号查询。只有二次确认“取走快递”后，系统才会更新 Microsoft 365 记录。<br />Enter the full tracking number. The Microsoft 365 record is updated only after pickup is confirmed.</p>
       </section>
 
       <section class="pickup-card pickup-login-card">
         <div>
-          <strong id="pickup-account-name">尚未登录 Microsoft 365</strong>
-          <small id="pickup-account-email">仅允许使用 @waiscz.com 工作账号。</small>
+          <strong id="pickup-account-name">尚未登录 Microsoft 365 / Not signed in</strong>
+          <small id="pickup-account-email">仅允许使用 @waiscz.com 工作账号。Only @waiscz.com work accounts are allowed.</small>
         </div>
-        <button id="pickup-login-button" type="button">登录 Microsoft 365</button>
+        <button id="pickup-login-button" type="button">登录 / Sign in</button>
       </section>
 
       <section class="pickup-card">
         <div class="pickup-section-heading">
-          <div><span>步骤 1</span><h2>查询快递</h2></div>
-          <span class="pickup-private-badge">完整单号查询</span>
+          <div><span>步骤 1 / STEP 1</span><h2>查询快递 / Search Parcel</h2></div>
+          <span class="pickup-private-badge">完整单号 / Full number</span>
         </div>
         <form class="pickup-search-form" id="pickup-search-form">
-          <label for="pickup-tracking-number">快递单号</label>
+          <label for="pickup-tracking-number">快递单号 / Tracking number</label>
           <div class="pickup-search-row">
-            <input id="pickup-tracking-number" type="text" autocomplete="off" placeholder="请输入或扫描完整快递单号" required />
-            <button id="pickup-search-button" type="submit">查询</button>
+            <input id="pickup-tracking-number" type="text" autocomplete="off" placeholder="请输入或扫描完整单号 / Enter or scan" required />
+            <button id="pickup-search-button" type="submit">查询 / Search</button>
           </div>
           <div class="pickup-scan-actions">
-            <button id="pickup-camera-button" type="button">打开摄像头扫码</button>
+            <button id="pickup-camera-button" type="button">摄像头扫码 / Camera scan</button>
             <label class="pickup-image-button">
-              拍摄或选择条码照片
+              条码照片 / Barcode image
               <input id="pickup-barcode-image" type="file" accept="image/*" />
             </label>
           </div>
           <div class="pickup-camera-panel" id="pickup-camera-panel" hidden>
-            <video id="pickup-camera-preview" muted playsinline aria-label="快递单号扫码预览"></video>
+            <video id="pickup-camera-preview" muted playsinline aria-label="快递单号扫码预览 / Barcode scanner preview"></video>
             <div class="pickup-scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <button id="pickup-stop-camera" type="button">停止摄像头</button>
+            <button id="pickup-stop-camera" type="button">停止 / Stop camera</button>
           </div>
-          <p id="pickup-scan-status" role="status">可以手工输入、摄像头扫码或识别条码照片。</p>
+          <p id="pickup-scan-status" role="status">可以手工输入、摄像头扫码或识别条码照片。Enter manually, scan with the camera, or use a barcode image.</p>
           <p id="pickup-search-status" role="status"></p>
         </form>
       </section>
 
       <section class="pickup-card pickup-result-card" id="pickup-result-card" hidden>
         <div class="pickup-section-heading">
-          <div><span>步骤 2</span><h2>快递信息</h2></div>
+          <div><span>步骤 2 / STEP 2</span><h2>快递信息 / Parcel Details</h2></div>
           <span class="pickup-status-badge" id="pickup-status-badge"></span>
         </div>
         <dl class="pickup-details">
-          <div><dt>快递单号</dt><dd id="pickup-result-tracking"></dd></div>
-          <div><dt>快递公司</dt><dd id="pickup-result-company"></dd></div>
-          <div><dt>存放位置</dt><dd id="pickup-result-location"></dd></div>
-          <div><dt>入库时间</dt><dd id="pickup-result-inbound"></dd></div>
+          <div><dt>快递单号<br />Tracking no.</dt><dd id="pickup-result-tracking"></dd></div>
+          <div><dt>快递公司<br />Courier</dt><dd id="pickup-result-company"></dd></div>
+          <div><dt>存放位置<br />Location</dt><dd id="pickup-result-location"></dd></div>
+          <div><dt>入库时间<br />Check-in time</dt><dd id="pickup-result-inbound"></dd></div>
         </dl>
         <div class="pickup-result-actions">
-          <button id="pickup-take-button" type="button">取走快递</button>
-          <button id="pickup-search-another-button" type="button">查询其他快递</button>
+          <button id="pickup-take-button" type="button">取走快递 / Pick up</button>
+          <button id="pickup-search-another-button" type="button">查询其他快递 / Search another</button>
         </div>
         <p id="pickup-action-status" role="status"></p>
       </section>
 
       <aside class="pickup-note">
-        <strong>操作记录</strong>
-        <p>确认取走后，记录状态将改为“已出库”，并在备注中写入北京时间和当前登录账号。</p>
+        <strong>操作记录 / Audit record</strong>
+        <p>确认取走后，记录状态将改为“已出库”，并在备注中写入北京时间和当前登录账号。After confirmation, the status changes to “Picked up”, with Beijing time and the signed-in account recorded.</p>
       </aside>
     </main>
 
     <div class="pickup-dialog-backdrop" id="pickup-dialog" role="dialog" aria-modal="true" aria-labelledby="pickup-dialog-title" hidden>
       <div class="pickup-dialog-card">
         <span class="pickup-dialog-icon" aria-hidden="true">!</span>
-        <h2 id="pickup-dialog-title">确认取走这件快递？</h2>
-        <p>快递单号：<strong id="pickup-dialog-tracking"></strong></p>
-        <p>确认后将更新数据库状态，并记录取走时间和登录账号。</p>
+        <h2 id="pickup-dialog-title">确认取走这件快递？<br /><small>Confirm parcel pickup?</small></h2>
+        <p>快递单号 / Tracking number：<strong id="pickup-dialog-tracking"></strong></p>
+        <p>确认后将更新数据库状态，并记录取走时间和登录账号。The status, pickup time, and signed-in account will be recorded.</p>
         <div>
-          <button id="pickup-confirm-button" type="button">取走快递</button>
-          <button id="pickup-cancel-button" type="button">不取，再看看</button>
+          <button id="pickup-confirm-button" type="button">确认取走 / Confirm</button>
+          <button id="pickup-cancel-button" type="button">不取，再看看 / Not yet</button>
         </div>
       </div>
     </div>
