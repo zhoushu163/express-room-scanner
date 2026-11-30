@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101828" />
+    <meta name="description" content="快递房管理员手机扫码、拍照并直接写入 Microsoft 365 Lists。" />
+    <title>快递房 · 扫码入库</title>
+    <script type="module" crossorigin src="./app-v13.js"></script>
+    <link rel="modulepreload" crossorigin href="./shared-BkLojgFK.js">
+    <link rel="stylesheet" crossorigin href="./main-D0EcHk4-.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="快递房扫码入库首页">
+          <span class="brand-mark">快</span>
+          <span><strong>快递房</strong><small>扫码入库</small></span>
+        </a>
+        <span class="service-badge" id="service-badge"><i></i> Microsoft 365 待登录</span>
+      </header>
+
+      <section class="intro" id="top">
+        <span class="eyebrow">管理员工具</span>
+        <h1>扫描并登记快递</h1>
+        <p>扫描运单号、拍摄快递标识并直接保存到学校的 Microsoft 365。识别过程只在当前浏览器内完成。</p>
+      </section>
+
+      <section class="scanner-card" aria-labelledby="scanner-title">
+        <div class="section-heading">
+          <div>
+            <span class="step">步骤 1</span>
+            <h2 id="scanner-title">识别快递单号</h2>
+          </div>
+          <span class="local-badge">本地识别</span>
+        </div>
+
+        <div class="scanner-grid">
+          <div class="camera-stage" id="camera-stage">
+            <video id="camera-preview" muted playsinline aria-label="摄像头条码预览"></video>
+            <button class="camera-placeholder" id="camera-preview-button" type="button" aria-label="打开摄像头扫码">
+              <span class="barcode-glyph">▥</span>
+              <strong>打开摄像头扫码</strong>
+              <small>点击此区域即可启动后置摄像头</small>
+            </button>
+            <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="controls">
+            <label for="tracking-number">快递单号</label>
+            <input id="tracking-number" type="text" inputmode="text" autocomplete="off" placeholder="扫码后自动填入，也可手工输入" required />
+            <div class="duplicate-feedback">
+              <p class="duplicate-status" id="duplicate-status" role="status">输入单号后自动检查是否重复录入</p>
+              <button id="duplicate-retry-button" type="button" hidden>重新检查</button>
+            </div>
+            <p class="status" id="scan-status" role="status">支持 Code 128、Code 39、EAN、UPC、ITF 和二维码</p>
+
+            <div class="button-grid">
+              <button class="primary-button" id="camera-button" type="button">打开摄像头扫码</button>
+              <label class="secondary-button file-button">
+                拍摄或选择条码照片
+                <input id="barcode-image-input" type="file" accept="image/*" />
+              </label>
+            </div>
+            <button class="stop-button" id="stop-button" type="button" hidden>停止摄像头</button>
+
+            <div class="result" id="scan-result" hidden>
+              <span>识别结果</span>
+              <strong id="result-value"></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intake-card" aria-labelledby="intake-title">
+        <div class="section-heading">
+          <div>
+            <span class="step">步骤 2</span>
+            <h2 id="intake-title">填写入库信息</h2>
+          </div>
+          <span class="required-note">* 必填</span>
+        </div>
+
+        <form id="intake-form">
+          <div class="form-grid">
+            <label class="field">
+              <span>快递公司 *</span>
+              <input id="courier-company" autocomplete="off" placeholder="扫描单号后自动识别" readonly required />
+              <small id="courier-detection-status" role="status">根据快递单号在当前页面自动判断，无法确定时归为“其他”。</small>
+            </label>
+
+            <label class="field">
+              <span>存放位置 *</span>
+              <input id="storage-location" placeholder="按快递单号末位自动匹配" readonly required />
+              <small id="storage-location-status" role="status">末位 1–2、3–4、5–6、7–8、9–0 分别对应五个货架。</small>
+            </label>
+
+            <label class="field">
+              <span>入库时间 *</span>
+              <input id="inbound-time" type="datetime-local" required />
+            </label>
+
+            <label class="field photo-field">
+              <span>快递照片 *</span>
+              <span class="photo-source-grid">
+                <span class="photo-source-button">
+                  直接拍照
+                  <input id="parcel-photo-camera" type="file" accept="image/*" capture="environment" />
+                </span>
+                <span class="photo-source-button">
+                  从相册选择
+                  <input id="parcel-photo-library" type="file" accept="image/*" />
+                </span>
+              </span>
+              <small>照片将上传到 Microsoft 365 文档库，并把链接写入 Lists 记录。</small>
+              <small class="wechat-photo-hint" id="wechat-photo-hint" hidden>微信内置浏览器可能无法直接调用摄像头，请先拍照后选择“从相册选择”；仍无反应时，请用右上角菜单在系统浏览器打开。</small>
+            </label>
+
+            <label class="field field-wide">
+              <span>备注</span>
+              <textarea id="notes" rows="3" placeholder="可选：破损、超大件或其他说明"></textarea>
+            </label>
+          </div>
+
+          <div class="photo-preview" id="photo-preview" hidden>
+            <img id="photo-preview-image" alt="待上传的快递照片预览" />
+            <div><strong id="photo-file-name"></strong><small>仅在提交时上传到 Microsoft 365</small></div>
+            <button id="remove-photo" type="button">移除</button>
+          </div>
+
+          <div class="connection-panel">
+            <div>
+              <strong id="account-label">尚未登录 Microsoft 365</strong>
+              <small id="connection-status">使用学校工作账号登录后，才能直接写入快递管理列表。</small>
+              <small>本设备会记住账号约30天；学校安全策略要求时仍需重新确认登录。</small>
+            </div>
+            <button id="m365-login-button" type="button">登录 Microsoft 365</button>
+          </div>
+
+          <button class="submit-button" id="submit-button" type="submit">保存到 Microsoft 365 Lists</button>
+          <p class="submit-status" id="submit-status" role="status"></p>
+          <a class="manual-form-link" href="./pickup.html">打开快递查询与取走页面 →</a>
+          <a class="manual-form-link" id="manual-form-link" hidden target="_blank" rel="noreferrer">直接打开 Microsoft Lists 表单作为备用 →</a>
+        </form>
+      </section>
+
+      <aside class="privacy-note">
+        <strong>隐私与权限说明</strong>
+        <p>页面不会把密码、访问令牌、快递单号或照片发送到 GitHub。提交时使用登录用户的 Microsoft 365 权限写入指定列表；应用没有后台访问权限。</p>
+      </aside>
+
+      <footer>快递房扫码工具 · 数据由 Microsoft 365 管理</footer>
+    </main>
+
+    <section class="success-screen" id="success-screen" aria-labelledby="success-title" hidden>
+      <div class="success-card">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="success-eyebrow">入库完成</span>
+        <h1 id="success-title" tabindex="-1">快递已成功保存</h1>
+        <p>快递记录和照片已经写入 Microsoft 365。</p>
+
+        <dl class="success-details">
+          <div><dt>快递单号</dt><dd id="success-tracking-number"></dd></div>
+          <div><dt>存放位置</dt><dd id="success-storage-location"></dd></div>
+          <div><dt>记录编号</dt><dd id="success-record-id"></dd></div>
+        </dl>
+
+        <div class="success-actions">
+          <button class="success-primary" id="record-another-button" type="button">再录入一个快递</button>
+          <button class="success-secondary" id="close-page-button" type="button">关闭此页面</button>
+        </div>
+        <p class="close-page-status" id="close-page-status" role="status" hidden></p>
+      </div>
+    </section>
+  </body>
+</html>
