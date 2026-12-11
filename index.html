@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#101828" />
     <meta name="description" content="快递房管理员手机扫码、拍照并直接写入 Microsoft 365 Lists。" />
     <title>快递房 · 扫码入库</title>
-    <script type="module" crossorigin src="./app-v13.js"></script>
+    <script type="module" crossorigin src="./app-v15.js"></script>
     <link rel="modulepreload" crossorigin href="./shared-BkLojgFK.js">
-    <link rel="stylesheet" crossorigin href="./main-D0EcHk4-.css">
+    <link rel="stylesheet" crossorigin href="./main-C51slU8B.css">
   </head>
   <body>
     <main class="shell">
@@ -131,7 +131,7 @@
           <div class="connection-panel">
             <div>
               <strong id="account-label">尚未登录 Microsoft 365</strong>
-              <small id="connection-status">使用学校工作账号登录后，才能直接写入快递管理列表。</small>
+              <small id="connection-status">仅限已授权的入库管理员账号登录并写入快递管理列表。</small>
               <small>本设备会记住账号约30天；学校安全策略要求时仍需重新确认登录。</small>
             </div>
             <button id="m365-login-button" type="button">登录 Microsoft 365</button>
@@ -142,6 +142,24 @@
           <a class="manual-form-link" href="./pickup.html">打开快递查询与取走页面 →</a>
           <a class="manual-form-link" id="manual-form-link" hidden target="_blank" rel="noreferrer">直接打开 Microsoft Lists 表单作为备用 →</a>
         </form>
+      </section>
+
+      <section class="access-admin-card" id="access-admin-card" hidden>
+        <div class="access-admin-heading">
+          <div>
+            <span>Sean 专用设置</span>
+            <h2>入库授权名单</h2>
+          </div>
+          <span>Microsoft 365</span>
+        </div>
+        <p>只有 <strong>sean.zhou@waiscz.com</strong> 可以修改名单。其他授权账号只能读取。</p>
+        <form class="access-admin-form" id="access-admin-form">
+          <input id="access-admin-email" type="email" autocomplete="off" placeholder="输入 @waiscz.com 工作账号" required />
+          <button type="submit">添加账号</button>
+        </form>
+        <div class="access-admin-list" id="access-admin-list"></div>
+        <p class="access-admin-status" id="access-admin-status" role="status"></p>
+        <small>新增账号会写入 Microsoft Lists 并同步照片文件夹权限；快递列表编辑权限仍由 Sean 在 Microsoft Lists 中授予。</small>
       </section>
 
       <aside class="privacy-note">
